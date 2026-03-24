@@ -33,7 +33,7 @@
     </div>
 
     <footer class="footer">
-        <p th:text="|&copy; ${#temporals.year(#dates.createNow())} Task Runner. All rights reserved.|"></p>
+        <p th:text="|&copy; ${#temporals.format(#dates.createNow(), 'yyyy')} Task Runner. All rights reserved.|"></p>
     </footer>
 </body>
 </html>
