@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Task Runner</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/" class="brand-link">Task Runner</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/" class="nav-link active">Dashboard</a></li>
+                <li><a href="/tasks" class="nav-link">Tasks</a></li>
+                <li><a href="/history" class="nav-link">History</a></li>
+                <li class="navbar-right">
+                    <span class="user-info" th:if="${#authentication != null}">
+                        <span th:text="${#authentication.name}"></span>
+                    </span>
+                    <form th:action="@{/logout}" method="POST" style="display: inline;">
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <h1>Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Total Tasks</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-value">0</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Success Rate</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-value">-</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Running</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-value">0</p>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2>Failed</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-value">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-executions">
+            <h2>Recent Executions</h2>
+            <div th:if="${recentExecutions.isEmpty()}" class="empty-state">
+                <p>No executions yet</p>
+            </div>
+            <table th:unless="${recentExecutions.isEmpty()}" class="executions-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Task</th>
+                        <th>Executed By</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="execution : ${recentExecutions}">
+                        <td th:text="${execution.id}"></td>
+                        <td th:text="${execution.taskDefinition.taskName}"></td>
+                        <td th:text="${execution.executedBy}"></td>
+                        <td>
+                            <span class="badge" th:classappend="|badge-${execution.status.toLowerCase()}|"
+                                  th:text="${execution.status}"></span>
+                        </td>
+                        <td th:text="${#temporals.format(execution.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p th:text="|&copy; ${#temporals.year(#dates.createNow())} Task Runner. All rights reserved.|"></p>
+    </footer>
+</body>
+</html>

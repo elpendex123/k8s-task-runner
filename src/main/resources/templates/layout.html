@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - Task Runner' : 'Task Runner'}">Task Runner</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="/" class="brand-link">Task Runner</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/" class="nav-link">Dashboard</a></li>
+                <li><a href="/tasks" class="nav-link">Tasks</a></li>
+                <li><a href="/history" class="nav-link">History</a></li>
+                <li class="navbar-right">
+                    <span class="user-info" th:if="${#authentication != null}">
+                        <span th:text="${#authentication.name}"></span>
+                    </span>
+                    <form th:action="@{/logout}" method="POST" style="display: inline;">
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div th:replace="${content}"></div>
+    </div>
+
+    <footer class="footer">
+        <p th:text="|&copy; ${#temporals.year(#dates.createNow())} Task Runner. All rights reserved.|"></p>
+    </footer>
+</body>
+</html>
